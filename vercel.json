@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(desktop|about|resume|projects|contact|quick|projects/[^/]+)",
+      "destination": "/index.html"
+    }
+  ]
+}

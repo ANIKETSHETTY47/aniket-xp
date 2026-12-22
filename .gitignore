@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.local
+studio/work/
+.playwright/
+public/Aniket_Shetty.pdf
+public/preview.webp

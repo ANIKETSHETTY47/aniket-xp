@@ -1,0 +1,5 @@
+studio/work
+studio/prints
+.playwright
+dist
+node_modules
