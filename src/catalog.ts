@@ -1,4 +1,22 @@
+export const gameTitles = {
+  mines: 'Mines',
+  solitaire: 'Solitaire',
+  pinball: 'Pinball',
+  snake: 'Grass Snake',
+  inbox: 'Inbox Zero',
+  reversi: 'Reversi',
+  rush: 'Headline Rush',
+  packet: 'Packet Delivery',
+  pod: 'Pod Rescue',
+  cable: 'Cable Chaos',
+}
+export type Game = keyof typeof gameTitles
+export const games = Object.keys(gameTitles) as Game[]
 export const titles = {
+  ...gameTitles,
+  run: 'Run...',
+  display: 'Display Properties',
+  memo: 'Notepad',
   welcome: 'Welcome to Aniket XP',
   about: 'About me',
   computer: 'My Computer',
@@ -13,7 +31,7 @@ export const titles = {
   contact: 'Contact me',
   terminal: 'Command Prompt',
   pictures: 'My Pictures',
-  music: 'Boombox',
+  music: 'My Music',
   notepad: 'Notepad',
   paint: 'Paint',
   games: 'Games',
@@ -22,8 +40,8 @@ export const titles = {
   paper: 'Scranton paper supply',
   mumbai: 'Mumbai',
   ireland: 'Ireland',
-  card0: 'Mumbai local',
-  card1: 'Ha’penny Bridge',
+  card0: 'Bandra–Worli Sea Link',
+  card1: 'Atlantic coast',
   card2: 'Kubernetes',
   card3: 'Private DNS',
   card4: 'Evidence A',
@@ -39,21 +57,18 @@ export type Open = (app: App) => void
 export type Place = 'eire' | 'india'
 export const art = ['paper', 'mumbai', 'ireland', 'card0', 'card1', 'card2', 'card3', 'card4'] as const
 export const stories = {
-  paper:
-    'My favourite paper supplier. The Scranton branch reports that a stapler has gone missing again.',
+  paper: 'My favourite paper supplier. The Scranton branch reports that a stapler has gone missing again.',
   mumbai:
     'I studied Information Technology at the University of Mumbai. My first cloud roles in India involved everything from setting up accounts to investigating incidents on Azure.',
   ireland:
     'I completed my MSc in Cloud Computing at the National College of Ireland in Dublin. I’m now based in Newbridge, County Kildare.',
-  card0: 'A Mumbai local, drawn in the colours of an old ticket. One half of the journey on my globe.',
-  card1:
-    'Dublin’s Ha’penny Bridge over the Liffey. A little piece of the city where I studied cloud computing.',
+  card0: 'The Bandra–Worli Sea Link at dusk. One half of the journey on my globe.',
+  card1: 'A postcard from the Irish coast.',
   card2:
     'A Service sends traffic to ready pods. In my lab a broken readiness check stalled a release while two older replicas kept serving requests.',
   card3:
     'A storage hostname needs to resolve to the private endpoint. My first check when a client gets a public address is the private DNS zone link.',
-  card4:
-    'Filed by the Scranton branch. One stapler, lightly used. One serving of jelly, hardly touched.',
+  card4: 'Filed by the Scranton branch. One stapler, lightly used. One serving of jelly, hardly touched.',
 }
 export const github = 'https://github.com/ANIKETSHETTY47'
 export const email = 'shettyani29@gmail.com'

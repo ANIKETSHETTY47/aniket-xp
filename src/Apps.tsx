@@ -15,9 +15,14 @@ import {
   projects,
 } from './catalog'
 import { certs } from './evidence.json'
-import { Lab, ProjectList } from './Projects'
-import { Notes, Paint, Terminal } from './Tools'
-import { Games } from './Games'
+import { Lab } from './Projects'
+import { Notes, Terminal } from './Tools'
+import { Paint } from './apps/paint'
+import { Explorer } from './apps/kit'
+import { Compose, Reader } from './apps/docs'
+import { Recycle } from './apps/recycle'
+import { Arcade } from './apps/arcade'
+import { games, type Game } from './catalog'
 import { Boombox, type useBoombox } from './Audio'
 import { Icon } from './Icons'
 
@@ -38,6 +43,9 @@ function Contact() {
       </a>
       <a href={github} target="_blank" rel="noreferrer">
         GitHub ↗
+      </a>
+      <a href="https://aniketshetty.eu" target="_blank" rel="noreferrer">
+        aniketshetty.eu ↗
       </a>
     </div>
   )
@@ -68,10 +76,10 @@ function History() {
       <br />
       India, Jan – Jul 2025
       <p>
-        I managed Azure VMs for multiple clients, investigated alerts with Azure Monitor and Log
-        Analytics, applied patches, renewed TLS certificates and supported network storage.
+        I managed Azure VMs for multiple clients, investigated alerts with Azure Monitor and Log Analytics,
+        applied patches, renewed TLS certificates and supported network storage.
       </p>
-      <b>Cloudstrats Technologies · Cloud Engineer Intern</b>
+      <b>Cloudstrats Technologies Pvt. Ltd. · Cloud Engineer Intern</b>
       <br />
       India, Jun – Dec 2024
       <p>
@@ -91,8 +99,8 @@ function History() {
       </p>
       <h3>Technical skills</h3>
       <p>
-        Azure, Windows Server, Linux, Active Directory, Kubernetes, networking, DNS, storage recovery,
-        AWS and GitHub Actions.
+        Azure, Windows Server, Linux, Active Directory, Kubernetes, networking, DNS, storage recovery, AWS
+        and GitHub Actions.
       </p>
     </>
   )
@@ -113,30 +121,24 @@ function Certs() {
     </>
   )
 }
-function Resume() {
-  return (
-    <div className="row">
-      <a className="btn primary" href="/Aniket_Shetty.pdf" download>
-        Download résumé (PDF)
-      </a>
-      <a href="/Aniket_Shetty.pdf" target="_blank" rel="noreferrer">
-        View PDF ↗
-      </a>
-    </div>
-  )
-}
+
 export type Shared = {
+  readFile: (s: string) => void
   open: Open
   move: (p: Place) => void
   place: Place
   audio: ReturnType<typeof useBoombox>
   secret: () => void
-  find: (s: string) => void
 }
-export function Apps({ id, open, move, place, audio, secret, find }: Shared & { id: App }) {
+export function Apps({ id, open, move, place, audio, secret, readFile }: Shared & { id: App }) {
   const [inventory, show] = useState(false)
-  const [deleted, restore] = useState(false)
-  if (ids.some((x) => x === id)) return <Lab id={id as keyof typeof projects} open={open} />
+  if (games.includes(id as Game)) return <Arcade id={id as Game} />
+  if (ids.some((x) => x === id))
+    return (
+      <Explorer id={id} open={open} status="Engineering lab">
+        <Lab id={id as keyof typeof projects} open={open} />
+      </Explorer>
+    )
   if (art.some((x) => x === id)) {
     const key = id as keyof typeof stories
     return (
@@ -150,7 +152,6 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
               <button
                 onClick={() => {
                   show(!inventory)
-                  find('inventory')
                 }}
               >
                 Paper inventory
@@ -163,9 +164,7 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
             </>
           )}
           {(key === 'ireland' || key === 'mumbai') && (
-            <button onClick={() => move(key === 'ireland' ? 'eire' : 'india')}>
-              View from my window
-            </button>
+            <button onClick={() => move(key === 'ireland' ? 'eire' : 'india')}>View from my window</button>
           )}
           {key === 'card2' && <button onClick={() => open('kube')}>Rollout lab</button>}
           {key === 'card3' && <button onClick={() => open('azure')}>Network diagram</button>}
@@ -185,8 +184,8 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
             <div>
               <h2>Hi, I’m Aniket Shetty.</h2>
               <p>
-                I’m a cloud infrastructure engineer based in Ireland. I work with Azure, Linux,
-                Kubernetes and infrastructure recovery.
+                I’m a cloud infrastructure engineer based in Ireland. I work with Azure, Linux, Kubernetes
+                and infrastructure recovery.
               </p>
             </div>
           </div>
@@ -200,21 +199,15 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
         </div>
       )
     case 'contact':
-      return (
-        <>
-          <h2>Get in touch</h2>
-          <p>I’m based in Newbridge, County Kildare, and eligible to work in Ireland.</p>
-          <Contact />
-        </>
-      )
+      return <Compose />
     case 'about':
       return (
         <>
           <Profile />
           <p>
-            My path here took me from the University of Mumbai to a master’s in Dublin. That’s why the
-            view from my desk changes when you click the window. The stapler in jelly is a nod to one of
-            my favourite shows, <i>The Office</i>.
+            My path here took me from the University of Mumbai to a master’s in Dublin. That’s why the view
+            from my desk changes when you click the window. The stapler in jelly is a nod to one of my
+            favourite shows, <i>The Office</i>.
           </p>
           <div className="row">
             <button onClick={() => open('computer')}>Work and education</button>
@@ -225,24 +218,13 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
       )
     case 'computer':
       return (
-        <>
+        <Explorer id={id} open={open} items={['projects', 'games', 'pictures', 'resume']}>
           <History />
-          <button onClick={() => open('certs')}>View certifications</button>
-        </>
+        </Explorer>
       )
     case 'resume':
     case 'quick':
-      return (
-        <article>
-          <Profile />
-          <Resume />
-          <Contact />
-          <h3>Engineering projects</h3>
-          <ProjectList open={open} />
-          <History />
-          <Certs />
-        </article>
-      )
+      return <Reader open={open} />
     case 'certs':
       return <Certs />
     case 'terminal':
@@ -253,20 +235,14 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
     case 'notepad':
       return <Notes />
     case 'games':
-      return <Games />
+      return <Explorer id={id} open={open} items={games} />
     case 'paint':
       return <Paint />
     case 'network':
       return <Lab id="azure" open={open} />
     case 'projects':
     case 'files':
-      return (
-        <>
-          <h2>Engineering projects</h2>
-          <p>Choose an experiment to explore the results.</p>
-          <ProjectList open={open} />
-        </>
-      )
+      return <Explorer id={id} open={open} items={ids} />
     case 'pictures':
       return (
         <div className="gallery">
@@ -304,7 +280,7 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
             <br />
             MSc in Cloud Computing, Dublin · 2026
           </p>
-          <p>Choose a view for the room and desktop.</p>
+          <p>Choose the view outside the room window.</p>
           <div className="row">
             {(['india', 'eire'] as const).map((x) => (
               <button key={x} aria-pressed={x === place} onClick={() => move(x)}>
@@ -315,23 +291,7 @@ export function Apps({ id, open, move, place, audio, secret, find }: Shared & { 
         </>
       )
     case 'bin':
-      return (
-        <>
-          <button
-            onClick={() => {
-              restore(true)
-              find('bin')
-            }}
-          >
-            Assistant_to_the_Regional_Manager.txt
-          </button>
-          {deleted && (
-            <pre>
-              Position restored. Authority still pending.{'\n'}Try typing scranton in Command Prompt.
-            </pre>
-          )}
-        </>
-      )
+      return <Recycle open={open} readFile={readFile} />
     case 'bag':
       return (
         <>

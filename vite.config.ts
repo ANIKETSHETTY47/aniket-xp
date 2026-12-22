@@ -7,6 +7,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: ['index.html', 'crt/desktop.html'],
       output: {
         manualChunks(id) {
           if (id.endsWith('/three.core.js')) return 'three-core'

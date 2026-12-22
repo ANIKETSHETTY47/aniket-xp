@@ -1,52 +1,57 @@
 # Aniket XP
 
-Aniket Shetty’s interactive cloud portfolio. Open the computer in the room to use the desktop, or use the résumé shortcut to go straight to the portfolio. Tap the tower for the boot animation. Switch locations with the window. On a phone, swipe across the room. Open the Start menu for the rest of the apps. Ctrl+K or Cmd+K opens Command Prompt.
+Aniket Shetty’s interactive cloud portfolio. Open the computer to start Aniket XP. Click a desktop icon to select it and double-click to open it. On a phone, drag the room sideways and double-tap icons. “See desk” widens the shot without resetting open windows. “In a hurry?” skips the boot sequence and links directly to the portfolio and the résumé.
 
-## Local preview
+Click the window for Ireland or Mumbai, the desk lamp for task lighting, the string lights for party mode and the boombox for ambient radio. The lanyard opens the résumé, the network switch opens the Azure lab and the notebook opens the scheduling experiment. The paper advert and postcards open in the room. Try `help` in Command Prompt or `scranton` in Run.
 
-Run from this directory with Node 22.12+ and npm. The dev server is local to this Mac.
+## Local development
+
+Use Node 22.12 or newer and npm. The compiled site is in `dist/`. The standalone checkout contains the artwork, renders, Draco decoder, films and phone-free résumé. No connection to the private vault is required.
 
 ```sh
 npm ci
 npm run dev -- --host 127.0.0.1 --port 5187 --strictPort
+npm run build
+npm run preview -- --host 127.0.0.1
 ```
 
-Open http://127.0.0.1:5187/ or use /quick, /about, /desktop, /projects, /projects/azure-private-restore, /contact or /resume. The route table in src/catalog.ts also contains the other three project paths. Vercel rewrites map these to the SPA.
+Open `/` for the room. The shortcuts `/quick`, `/desktop`, `/about`, `/resume`, `/contact`, `/projects` and `/projects/<repository-name>` enter through the room. The iframe has a dedicated Vite entry at `/crt/desktop.html`. Use `/crt/desktop.html?fast` to inspect the world independently. Without WebGL 2 the room provides reading links to the PDF and repositories.
+
+## Architecture
+
+- `src/room.tsx` retains one room canvas and one same-origin iframe. A single shared audio controller handles the boombox and My Music. Boot, power, lighting, login and open windows belong to the desktop. Changing city updates room projections, audio ambience and clock only.
+- `src/optics.ts` loads `room.glb` and `room.json`. The two calibrated cameras cache depth maps to resolve projection gaps. Each city has four WebP sources for seat and close-up, lit and unlit. A shader on the separate Screen mesh handles CRT distortion, scan lines and a 45-second idle saver. Light shafts, particles and halos are in world space. A raycaster targets the exported volumes. Frame-by-frame glass coordinates keep the desktop preview registered during each film.
+- `src/main.tsx`, `world.ts`, `wm.ts`, `sprites.ts` and `shell.tsx` share a perspective camera. WebGL draws the sky, 3D clouds, terrain, 260,000 grass instances, voxel models and bevelled window bodies. CSS3DRenderer positions labels and window faces. React portals attach app content to those faces. The iframe uses a 1024-pixel layout even on phones. Scale compensation keeps the window geometry aligned at different depths.
+- `src/apps/` provides Explorer chrome, Recycle Bin, Paint, the résumé reader, mail composition and the arcade. `src/Games.tsx` holds the three infrastructure puzzles. `src/Projects.tsx`, `src/catalog.ts` and `src/evidence.json` contain the lab interfaces, source links and fixed data. The Kubernetes drill is recorded. Azure checks use local fixtures. GPU results are simulated and the separate restart experiment ran on CPU. Access-control examples use synthetic data.
+- The room, devices and avatar are illustrations. The public-facing PDF is `public/Aniket-Shetty.pdf`. Its two preview pages come from `pdftoppm -scale-to 1800 -png public/Aniket-Shetty.pdf public/cv`. Keep private application materials outside web and build directories. Contact opens a draft in the visitor’s own mail app. Cassette playback uses a local object URL, with no upload or Spotify integration.
+
+## Verification
+
+Run the build first. The suite needs Chrome and Poppler tools. Set `CHANNEL=chromium` to use Playwright Chromium. Screenshots are saved in `.playwright/`. Use `DESKTOP_ONLY=1` or `ROOM_ONLY=1` to isolate either suite.
 
 ```sh
 npm run build
 npm test
+node studio/check-glass.mjs
 npx playwright install webkit
 node studio/check-webkit.mjs
 ```
 
-The Chrome suite uses a disposable browser profile. It checks projected camera movement, unobstructed hotspots, project controls, audio switches, résumé bytes, transitions, games, saved notes, command handling, local routing and the phone layout with reduced motion. WebKit separately exercises the still fallback. Screenshots are written to .playwright/. Each camera move uses 37 frames at 24 fps.
+The Chrome suite checks 1600 × 1000, 1366 × 800 and a 390 × 844 phone emulation, plus the 1024-pixel desktop. It covers session continuity, boot and login, city switching, lights, poster inspection, clock and tray controls, app and game interactions, three puzzle wins, PDF bytes and credential links. The additional glass check uses mouse and touch coordinates through the scaled iframe, checks window bounds and captures the tray, portfolio apps and six games at all three viewport sizes. The WebKit test disables WebGL to exercise the reading links. These are browser tests, not measurements on a physical phone.
 
-## Content and privacy
+## Rebuilding the room
 
-Project copy and results are in src/catalog.ts and src/evidence.json. Check the original experiment evidence in each linked repository before changing numbers. The demos replay fixed results and illustrate diagnostic steps locally. City, discoveries and notes are stored in the visitor’s browser. Audio is opt-in. The blank cassette can play a visitor-selected local audio file for the session.
-
-This preview uses the existing local master PDF, which contains a phone number and email. The PDF is ignored by Git. The preparation script copies it into public/ only when absent. Supply an approved public copy in its place before a separate public release. The compiled dist/ also contains that PDF. Keep the surrounding private vault out of deployment. No analytics, sign-in or mail service is configured.
-
-## Rendering
-
-The generated web assets are checked in. Blender is optional for routine website changes. The original room models, artwork, camera and desktop were built for Aniket. [Kayzee XP](https://github.com/lefotugrapher/kayzee-xp) inspired the room and CRT interaction. The desktop uses original pixel drawings and Lucide icons. The scanned surface textures are [Wood Table 001](https://polyhaven.com/a/wood_table_001) and [Beige Wall 001](https://polyhaven.com/a/beige_wall_001) from [Poly Haven](https://polyhaven.com/license).
-
-To rebuild on macOS, use Python 3.13, the system supplemental fonts, uv and FFmpeg with libx264. The working directory and downloaded texture inputs are ignored.
+The supplied assets were generated on macOS with Blender Python 5.1.2 and Cycles using Metal. Re-rendering needs Python 3.13, uv, FFmpeg with libx264, the system supplemental fonts, Chrome and the texture inputs. Render time depends on GPU and scene complexity. The final stills use a 256-sample ceiling and each of 100 transition frames uses 32, with adaptive sampling and denoising.
 
 ```sh
 uv venv --python 3.13 studio/work/blender
 uv pip install --python studio/work/blender/bin/python bpy==5.1.2 pillow==13.0.0
 sh studio/materials.sh
-python_bin=studio/work/blender/bin/python
-"$python_bin" studio/art.py
-"$python_bin" studio/meadow.py
-"$python_bin" studio/room.py
-"$python_bin" studio/room.py mesh
-"$python_bin" studio/room.py final
-"$python_bin" studio/room.py close
-"$python_bin" studio/room.py motion
-sh studio/reverse.sh
+studio/work/blender/bin/python studio/art.py
+node studio/posters.mjs
+sh studio/render.sh
 ```
 
-The preview render is in studio/work/preview.webp. The mesh contains a little-endian uint32 coordinate count, signed 16-bit XYZ positions at 5,000 units per metre and uint32 triangle indices. The Three.js camera reprojects the selected Cycles view using the seat camera matrix. It samples a depth buffer to fill narrow gaps caused by foreground objects. The CRT and hotspot positions are updated from the same camera. Camera cuts use src/path.json to register the desktop with the film. Changes to geometry or camera position require matching updates to the hotspot anchors, camera calibration and close-up framing. Check both lighting states for both locations after rendering.
+The preview is `studio/work/preview.webp`. To regenerate just the geometry and calibration run `studio/work/blender/bin/python studio/room.py mesh`. Keep the camera poses, projected stills, metadata and films together when changing geometry. The master projection aspect is 16∶10. Each of the four lighting and location combinations has a forward and a reverse H.264 film with 25 frames at 24 fps.
+
+The room-to-desktop architecture was inspired by [Kayzee XP](https://github.com/lefotugrapher/kayzee-xp). Surface scans are [Wood Table 001](https://polyhaven.com/a/wood_table_001) and [Beige Wall 001](https://polyhaven.com/a/beige_wall_001) from Poly Haven. The glTF Draco decoder distributed with Three.js is under the [Apache License 2.0](public/draco/LICENSE).

@@ -5,3 +5,6 @@ studio/work/
 .playwright/
 public/Aniket_Shetty.pdf
 public/preview.webp
+
+*.pdf
+!public/Aniket-Shetty.pdf

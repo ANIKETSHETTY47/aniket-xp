@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  overflow: hidden;
+  color: #fff4db;
+  font:
+    15px/1.44 'Trebuchet MS',
+    Arial,
+    sans-serif;
+}
+main {
+  position: fixed;
+  inset: 0;
+  background: #160e0a center/cover;
+}
+canvas,
+.film,
+iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 0;
+}
+canvas,
+.film {
+  width: max(100vw, 160vh);
+  height: max(62.5vw, 100vh);
+  touch-action: none;
+}
+video,
+iframe {
+  visibility: hidden;
+  pointer-events: none;
+}
+iframe {
+  opacity: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px #111;
+  transform-origin: center;
+}
+.inside iframe {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+}
+button,
+a,
+#tip,
+[role='status'],
+.loadingLabel {
+  font: inherit;
+  color: inherit;
+  background: #1a110ecf;
+  border: 1px solid #fff3d43d;
+  box-shadow: 0 3px 14px #0003;
+  padding: 9px 16px;
+  border-radius: 30px;
+}
+button,
+a {
+  cursor: pointer;
+  backdrop-filter: blur(7px);
+}
+button:hover,
+a:hover {
+  color: #2d1f17;
+  background: #ffedc8;
+}
+nav,
+footer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 1.55vw;
+  right: 1.55vw;
+  pointer-events: none;
+}
+nav {
+  top: max(12px, 2vh);
+}
+footer {
+  bottom: max(15px, 3vh);
+}
+nav button,
+footer button {
+  pointer-events: auto;
+}
+#tip {
+  position: fixed;
+  pointer-events: none;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+#lane {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(385px, 100%);
+  background: #170f0cef;
+  backdrop-filter: blur(13px);
+  padding: 56px 33px;
+  box-shadow: 12px 0 54px #0005;
+  overflow: auto;
+}
+#lane h2,
+#lb h2 {
+  margin: 0;
+  font: 32px Georgia;
+}
+#lane button:not(.close),
+#lane a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid #eedcaa52;
+  border-radius: 0;
+  padding: 13px 0;
+  backdrop-filter: none;
+}
+#lane button:hover,
+#lane a:hover {
+  color: #ffb559;
+}
+.close {
+  position: absolute;
+  right: 16px;
+  top: 15px;
+  font-size: 25px;
+  padding: 2px 13px;
+}
+#lb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 21px;
+  background: #110904de;
+  backdrop-filter: blur(9px);
+  cursor: zoom-out;
+}
+#lb img {
+  max-width: 89vw;
+  max-height: 70vh;
+  box-shadow: 5px 16px 76px #000a;
+}
+#lb div {
+  max-width: min(92vw, 510px);
+  text-align: center;
+}
+#lb h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+[role='status'],
+.loadingLabel {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 90vw;
+}
+@media (max-aspect-ratio: 1/1) {
+  canvas,
+  .film {
+    width: 128vh;
+    height: 80vh;
+  }
+  main {
+    background: #140f0b !important;
+  }
+  button {
+    font-size: 14px;
+  }
+  .inside nav {
+    top: 7vh;
+  }
+}
+main[data-wide='true'] {
+  background: #150e09 !important;
+}
+main[data-wide='true'] canvas {
+  width: min(100vw, 160vh);
+  height: min(62.5vw, 100vh);
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .inside nav button {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+
+.film {
+  pointer-events: none;
+}
+.film video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.film img {
+  position: absolute;
+  filter: brightness(0.94);
+}
+
+main[data-fallback='true'] canvas {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  main[data-fallback='true'] {
+    background-image: url(/eire-projA.webp) !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Globe2, Network, Database, History, Monitor, ShieldX } from 'lucide-react'
-import { github, ids, projects, titles, type Open } from './catalog'
+import { Icon } from './Icons'
+import { github, projects, type Open } from './catalog'
 import { times, simulation } from './evidence.json'
 
 function Kube() {
@@ -73,11 +73,7 @@ function Kube() {
         All 120 checks returned the expected payload within 500 ms. The 95th percentile was 1.81 ms. The
         31-second interval included a deliberate wait.
       </p>
-      <a
-        href={github + '/kube-release-recovery/actions/runs/50918989625'}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a href={github + '/kube-release-recovery/actions/runs/50918989625'} target="_blank" rel="noreferrer">
         Recorded cluster run
       </a>
     </>
@@ -85,11 +81,7 @@ function Kube() {
 }
 const faults = [
   ['Healthy path', 'The latest version matches the reference files.', -1],
-  [
-    'Incorrect DNS',
-    'The name resolves outside the endpoint subnet. Check the private DNS zone link.',
-    0,
-  ],
+  ['Incorrect DNS', 'The name resolves outside the endpoint subnet. Check the private DNS zone link.', 0],
   ['Wrong route', 'The next hop is unexpected. Check the effective route table.', 1],
   ['Blocked connection', 'TCP times out. Inspect the network security group and firewall.', 1],
   ['TLS mismatch', 'The certificate name differs. Check the hostname used by the client.', 1],
@@ -108,20 +100,20 @@ const faults = [
 function Azure() {
   const [fault, set] = useState(0),
     [node, inspect] = useState(0)
-  const symbols = [Globe2, Network, Database, History]
+  const symbols = ['globe', 'network', 'computer', 'clock']
   const labels = ['Private DNS', 'Endpoint', 'Storage', 'Versions']
   return (
     <>
       <h3>Private storage · Offline walkthrough</h3>
       <div className="network" aria-label="Private storage network diagram">
         <div className="client">
-          <Monitor /> Client subnet
+          <Icon id="computer" /> Client subnet
         </div>
         {labels.map((n, i) => {
-          const Icon = symbols[i]
+          const symbol = symbols[i]
           return (
             <button key={i} aria-pressed={node === i} onClick={() => inspect(i)}>
-              <Icon />
+              <Icon id={symbol} />
               <span>
                 {i === faults[fault][2] ? '✕ ' : ''}
                 {n}
@@ -130,7 +122,7 @@ function Azure() {
           )
         })}
         <div className="denied">
-          <ShieldX /> Public access disabled
+          <Icon id="power" /> Public access disabled
         </div>
       </div>
       <p>
@@ -222,8 +214,7 @@ function Gateway() {
     [query, ask] = useState('DNS'),
     [mode, change] = useState('Normal')
   const allowed = query === 'DNS' || team === 'Platform'
-  const src =
-    team === 'Network' ? 'net-dns-2' : query === 'DNS' ? 'platform-dns-3' : 'platform-rollout-1'
+  const src = team === 'Network' ? 'net-dns-2' : query === 'DNS' ? 'platform-dns-3' : 'platform-rollout-1'
   return (
     <>
       <h3>Synthetic operator request</h3>
@@ -267,18 +258,6 @@ function Gateway() {
                     : 'Review deployment events and readiness.')}
       </p>
     </>
-  )
-}
-export function ProjectList({ open }: { open: Open }) {
-  return (
-    <div className="project-list">
-      {ids.map((k) => (
-        <button key={k} onClick={() => open(k)}>
-          <strong>{titles[k]}</strong>
-          {projects[k][2]}
-        </button>
-      ))}
-    </div>
   )
 }
 export function Lab({ id, open }: { id: keyof typeof projects; open: Open }) {

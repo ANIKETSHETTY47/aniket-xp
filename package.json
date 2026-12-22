@@ -7,23 +7,20 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tests.mjs",
-    "predev": "node studio/prepare.mjs",
-    "prebuild": "node studio/prepare.mjs"
+    "test": "node tests.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "three": "^0.182.0",
-    "lucide-react": "^0.562.0"
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.182.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.0",
     "playwright": "^1.57.0",
-    "prettier": "^3.7.4"
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
   }
 }
