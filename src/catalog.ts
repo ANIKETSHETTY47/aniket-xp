@@ -71,7 +71,7 @@ export const stories = {
   card4: 'Filed by the Scranton branch. One stapler, lightly used. One serving of jelly, hardly touched.',
 }
 export const github = 'https://github.com/ANIKETSHETTY47'
-export const email = 'shettyani29@gmail.com'
+export const email = 'aniket@aniketshetty.eu'
 export const linkedin = 'https://www.linkedin.com/in/aniket-shetty-cloud/'
 export const projects = {
   kube: [
